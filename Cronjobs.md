@@ -17,3 +17,32 @@
 
     launchctl unload /Users/Admin/Library/LaunchAgents/papyrillio.beehive.idno.plist
     launchctl load /Users/Admin/Library/LaunchAgents/papyrillio.beehive.idno.plist
+
+# Abgleich von DDB-Identifiern: EpiDoc (ddb-hybrid) vs. HGV (ddbSer, ddbSerIDP)
+
+* Cronjob papyrillio.hgv.ddbser.plist
+* jeden Montag um 2:22 Uhr
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+    <plist version="1.0">
+    <dict>
+            <key>Label</key>
+            <string>papyrillio.hgv.ddbser</string>
+            <key>Program</key>
+            <string>/Users/Admin/hgv.prod/src/Papyrillio/HgvBundle/Script/ddbIdentifierDiff.sh</string>
+            <key>ProgramArguments</key>
+            <array>
+                    <string>ddbIdentifierDiff.sh</string>
+            </array>
+            <key>StartCalendarInterval</key>
+            <dict>
+                    <key>Weekday</key>
+                    <integer>1</integer>
+                    <key>Hour</key>
+                    <integer>2</integer>
+                    <key>Minute</key>
+                    <integer>22</integer>
+            </dict>
+    </dict>
+    </plist>
