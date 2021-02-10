@@ -47,3 +47,16 @@ die Datei unter **projects/hgv.dev/src/Papyrillio/HgvBundle/Data/hgvDelete.csv**
   * `cd hgv.dev` oder cd `hgv.prod`
 * Löschskript starten
   * `php app/console doctrine:fixtures:load --fixtures=src/Papyrillio/HgvBundle/DataFixtures/ORM/Delete --append`
+
+## Zusammenfassung der Konsolenbefehle
+
+Workflow für die Kommandozeile, um erst **dev** und anschließend **prod** zu aktualsieren (unter der Vorraussetzung, dass **hgvUpdate.xml** und **hgvDelete.csv** bereits auf dem Server im dev-Verzeichnis gespeichert wurden):
+
+    ssh Admin@123.456.789.012
+    cd ~/projects/hgv.dev
+    php app/console doctrine:fixtures:load --fixtures=src/Papyrillio/HgvBundle/DataFixtures/ORM/Delete --append
+    php app/console doctrine:fixtures:load --fixtures=src/Papyrillio/HgvBundle/DataFixtures/ORM/Update --append
+    cp ./src/Papyrillio/HgvBundle/Data/hgvUpdate.xml ./src/Papyrillio/HgvBundle/Data/hgvDelete.csv ~/hgv.prod/src/Papyrillio/HgvBundle/Data/
+    cd ~/projects/hgv.prod
+    php app/console doctrine:fixtures:load --fixtures=src/Papyrillio/HgvBundle/DataFixtures/ORM/Delete --append
+    php app/console doctrine:fixtures:load --fixtures=src/Papyrillio/HgvBundle/DataFixtures/ORM/Update --append
