@@ -60,3 +60,13 @@ Workflow für die Kommandozeile, um erst **dev** und anschließend **prod** zu a
     cd ~/projects/hgv.prod
     php app/console doctrine:fixtures:load --fixtures=src/Papyrillio/HgvBundle/DataFixtures/ORM/Delete --append
     php app/console doctrine:fixtures:load --fixtures=src/Papyrillio/HgvBundle/DataFixtures/ORM/Update --append
+
+## Fehlerbehebung
+
+Wenn etwas mit dem Import schief gehen sollte, weil die XML-Datei ein ungültiges Zeichen enthält:
+
+* The fields **Bemerkungen** and **Abbildung** often have some sort of bad character in XML which messes up the xwalk to MySQL database, Felder mit Leerzeichen und unsichtbaren Zeichen. Um den schuldigen Datensatz zu finden:
+  * aus FileMaker XML exportierten (am besten nur die Felder TexIdLang und Bemerkungen, um Volumen zu sparen)
+  * die entstandene Datei mit **Oxygen** öffnen
+  * in Oxygen im Menü **Dokument→Quelle→Dokument formatieren** wählen
+  * Oxygen sollte die Fehlerstelle anzeigen
