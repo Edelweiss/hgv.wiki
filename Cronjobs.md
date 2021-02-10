@@ -90,21 +90,25 @@ oder per odbc über das dafür bereitsgestellte python-Skript [ddbSer.py](https:
 python src/Papyrillio/HgvBundle/Script/ddbSer.py
 ```
 
-(b) idp.data updaten
+**(b) idp.data updaten**
 
-> cd ~/idp.data/aquila/
-> git fetch
-> git merge origin/master
+```
+cd idp.data/aquila
+git fetch
+git merge origin/master
+```
 
-(c) XSLT-Skript ausführen
+**(c) XSLT-Skript ausführen**
 
-> java -Xms512m -Xmx1536m net.sf.saxon.Transform -o:/Users/Admin/hgv.dev/src/Papyrillio/HgvBundle/Script/ddbIdentifierDiff.csv -it:FIX -xsl:/Users/Admin//hgv.dev/src/Papyrillio/HgvBundle/Script/ddbIdentifierDiff.xsl idpData=/Users/Admin/idp.data/aquila aquilaXml=~/hgv.dev/src/Papyrillio/HgvBundle/Data/ddbSer.xml
+```
+java -Xms512m -Xmx1536m net.sf.saxon.Transform -o:/Users/Admin/hgv.dev/src/Papyrillio/HgvBundle/Script/ddbIdentifierDiff.csv -it:FIX -xsl:/Users/Admin//hgv.dev/src/Papyrillio/HgvBundle/Script/ddbIdentifierDiff.xsl idpData=/Users/Admin/idp.data/aquila aquilaXml=~/hgv.dev/src/Papyrillio/HgvBundle/Data/ddbSer.xml
+```
 
-(2) Das Ergebnis unter ~/hgv.dev/src/Papyrillio/HgvBundle/Data/ddbIdentifierDiff.csv abrufen. Im gleichen Script-Ordner gibt es auch eine log-Datei.
+(2) Das Ergebnis unter **src/Papyrillio/HgvBundle/Data/ddbIdentifierDiff.csv** abrufen. Im gleichen [Script](https://github.com/Edelweiss/hgv/tree/master/src/Papyrillio/HgvBundle/Script)-Ordner gibt es auch eine log-Datei.
 
-    Data/ddbIdentifierDiff.csv
-    Script/ddbIdentifierDiff.log 
+* Data/ddbIdentifierDiff.csv
+* Script/ddbIdentifierDiff.log
 
-Dafür verwendetes google-Doc, um die Aufarbeitung in Angriff zu nehmen:
+Dafür verwendetes **google-Doc**, um die Aufarbeitung in Angriff zu nehmen:
 
- https://docs.google.com/spreadsheets/d/1k8UGjqZZP_QnYLoOU36uyLHXzAGF-7HgXbVMAtvftaI/edit#gid=909551275 
+[ddbSer – ddbSerIDP](https://docs.google.com/spreadsheets/d/1k8UGjqZZP_QnYLoOU36uyLHXzAGF-7HgXbVMAtvftaI/edit#gid=2056595111)
