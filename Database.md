@@ -75,13 +75,13 @@ Wenn etwas mit dem Import schief gehen sollte, weil die XML-Datei ein ungültige
 
 * Updating Master FileMaker Pro 12 Database from new versions
   * Take the word doc "Buchführung am ..." and go through it from top to bottom
-    * For completely new records, which require no deletion or change as a result of their entry, search for them in the new version file and simply import the find set into the Master DB.
-    * For new records, where deletion or change of old records is necessary, search for the records, then choose "Passende Datensätze in Ergebnismenge akt", match with TM-Nr, texLett, MehrfachKennung using "Datensätze mit diesem Feld abgleichen" and click "Verbleibende Daten als neue Datensätze hinzufügen" (Take care if TM has changed or e.g. an Alternativdatierung has gone / been added)
-    * For the section called "Veränderung aufgrund neuer Korrekturen" provide a list of the TM numbers for each record. Use each TM number to call up the record(s) in both databases (New Version and Master Database). Delete the record(s) in the Master Database import from the New Version. Take care where records have more than one TM number in the Wiederholungsfelder for TM. 
-* "neue Korrekturen"
-  * a priori make sure the TexIDLang is unique (this is a requirement of the mySQL datbase structure and functioning)
+    * For **completely new records**, which require no deletion or change as a result of their entry, search for them in the new version file and simply import the find set into the Master DB.
+    * For **new records, where deletion or change of old records is necessary**, search for the records, then choose **Passende Datensätze in Ergebnismenge akt**, match with **TM-Nr**, **texLett**, **MehrfachKennung** using **Datensätze mit diesem Feld abgleichen** and click **Verbleibende Daten als neue Datensätze hinzufügen** (Take care if TM has changed or e.g. an Alternativdatierung has gone / been added)
+    * For the section called **Veränderung aufgrund neuer Korrekturen** provide a list of the TM numbers for each record. Use each TM number to call up the record(s) in both databases (New Version and Master Database). Delete the record(s) in the Master Database import from the New Version. Take care where records have more than one TM number in the Wiederholungsfelder for TM.
+* **neue Korrekturen**
+  * a priori make sure the **TexIDLang** is unique (this is a requirement of the mySQL datbase structure and functioning)
   * introduce a "modified on" field
-    * take the New Version database and create a new table matched by PublikationL = PublikationLVgl (this step and the following two indented bullet points are only necessary if one does not know FROM WHEN the first changes were made to the new version of HGV - if one cafind all records changed since any given date that is all that is necessary - search for e.g. >22.11.2014 in zul. geändert am)
-      * make new field PublikationLVgl visible in New Version Database
+    * take the New Version database and create a new table matched by **PublikationL** = **PublikationLVgl** (**this step and the following two indented bullet points are only necessary** if one does not know FROM WHEN the first changes were made to the new version of HGV - if one cafind all records changed since any given date that is all that is necessary - search for e.g. >22.11.2014 in zul. geändert am)
+      * make new field **PublikationLVgl** visible in New Version Database
       * search for "*" in this field (number of hits will be bigger than in the "neue Korrekturen" file because of Alternativdatierungen etc)
-  *  use "Passende Datensätze in Ergebnismenge akt" and match on TexIDLang and import 
+  *  use **Passende Datensätze in Ergebnismenge akt** and match on **TexIDLang** and import
