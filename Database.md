@@ -24,3 +24,26 @@ die Import-Dateien stehen nicht unter git-Versionskontrolle
   * `cd hgv.dev` oder cd `hgv.prod`
 * Importskrip starten
   * `php app/console doctrine:fixtures:load --fixtures=src/Papyrillio/HgvBundle/DataFixtures/ORM/Update --append`
+
+## Kochrezept zum Löschen von Datensätzen
+
+1. zu löschende Daten in einer CSV-Datei namens **hgvDelete.csv** sammeln
+* Es wird die vollständige **HGV-Id** benötigt,also die TexIDLang, die aus **TM-Nr.**, **TexLett** und **Mehrfachkennung** besteht, z.B.
+    14073
+    40601a
+    40601b X
+    40601b Y
+    14074 X
+    14074 Y
+
+2. CSV-Datei auf dem Server speichern
+* mit dem Server verbinden (z.B. **afp://Admin@123.456.789.012** im Finder öffnen und das Verzeichnis **projects** mounten)
+die Datei unter **projects/hgv.dev/src/Papyrillio/HgvBundle/Data/hgvDelete.csv** ablegen (bzw. **projects/hgv.prod/src/Papyrillio/HgvBundle/Data/hgvDelete.csv** für das Prokuktionssystem)
+
+3. Löschskript über die Kommandozeile aufrufen
+* auf dem Server per ssh einwählen
+  * `ssh Admin@123.456.789.012`
+* in das Verzeichnis für die HGV-Webseite wechseln
+  * `cd hgv.dev` oder cd `hgv.prod`
+* Löschskript starten
+  * `php app/console doctrine:fixtures:load --fixtures=src/Papyrillio/HgvBundle/DataFixtures/ORM/Delete --append`
