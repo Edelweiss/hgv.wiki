@@ -1,0 +1,1 @@
+![Institut für Papyrologie der Uni Heidelberg](https://www.uni-heidelberg.de/md/zaw/papy/forschung/fittosize_186_0_d67152be79f604aeca46915743deab3f_hgvsiegel_papyrus.jpg) [Institut für Papyrologie der Uni Heidelberg](https://www.uni-heidelberg.de/fakultaeten/philosophie/zaw/papy)
