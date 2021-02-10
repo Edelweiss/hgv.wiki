@@ -1,0 +1,26 @@
+# Updating HGV’s mySQL database from a FileMaker XML dump
+
+## Kochrezept zum Aktualisieren der Datenbestände
+
+1. Änderungen in der FileMaker 12 Datenbank durchführen
+  * Beim Ändern der Datensätze darauf achten, dass das Feld **_lastModified** gesetzt wird. Dies geschieht bei händischen Korrekturen automatisch. Nach einem Datenabgleich oder nach einem Import (z.B. über das Menü **Datei→Ablage→Daten importieren→Datei…**) muss es jedoch von Hand gesetzt werden (z.B. _24.06.2015_). 
+
+2. Daten aus FileMaker 12 Datenbank exportieren
+* geänderte Datensätze Aufrufen, z.B. mit einer Suche nach allen Datensätzen mit einem bestimmten Wert im Feld **_lastModified**
+* in Layout **Web** wechseln
+* im Menü **Ablage→Exportieren** klicken
+* im Dateidialog **hgvUpdate.xml** als Dateiname angeben and **XML** als Exporttyp wählen (**FMPXMLRESULT** - auf **Fortsetzen** klicken)
+* im Exportfeldfolge-Dialog **Aktuelles Layout ("Web")** und **Unicode (UTF-8)** auswählen, anschließend alle Felder kopieren und **Exportieren** klicken
+
+3. Exportierte XML-Daten auf dem Server speichern
+* mit dem Server verbinden (z.B. **afp://Admin@123.456.789.012** im Finder öffnen und das Verzeichnis **projects** mounten)
+* die Datei unter **projects/hgv.dev/src/Papyrillio/HgvBundle/Data/hgvUpdate.xml** ablegen (bzw. **projects/hgv.prod/src/Papyrillio/HgvBundle/Data/hgvUpdate.xml** für das Prokuktionssystem)
+die Import-Dateien stehen nicht unter git-Versionskontrolle 
+
+4. Importskript über die Kommandozeile aufrufen
+* auf dem Server per ssh einwählen
+  * `ssh Admin@123.456.789.012`
+* in das Verzeichnis für die HGV-Webseite wechseln
+  * `cd hgv.dev` oder cd `hgv.prod`
+* Importskrip starten
+  * `php app/console doctrine:fixtures:load --fixtures=src/Papyrillio/HgvBundle/DataFixtures/ORM/Update --append`
