@@ -12,8 +12,6 @@
         0    papyrillio.xsugar.coverage
         0    papyrillio.hgv.ipddata
         0    papyrillio.hgv.ddbser
-        0    papyrillio.beehive.dump
-        0    papyrillio.beehive.idno
 
 **Start and stop launch agents**
 
