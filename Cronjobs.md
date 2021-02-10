@@ -54,3 +54,14 @@ launchctl list | grep papy
 </dict>
 </plist>
 ```
+Das Skript [ddbIdentifierDiff.sh](https://github.com/Edelweiss/hgv/issuessrc/Papyrillio/HgvBundle/Script/ddbIdentifierDiff.sh) updatet idp.data aquila master und führt danach ein xslt-Skript aus, das den Abgleich durchführt. Es erzeugt dabei eine log-Datei und eine csv-Datei mit der Ausgabe.
+
+Im Ordnder [Script](https://github.com/Edelweiss/hgv/issuessrc/Papyrillio/HgvBundle/Script)
+
+* ddbIdentifierDiff.csv
+* ddbIdentifierDiff.log
+* ddbIdentifierDiff.sh
+* ddbIdentifierDiff.xsl
+* helper.xsl 
+
+Um den Abgleich mit HGV FileMaker durchzuführern verwendet es einen HGV-FileMaker-XML-Dump unter **hgv/ddbSer.xml**. Dieser Dump muss die folgenden FileMaker-Felder enthalten: **TMNr_plus_texLett**, **ddbSerIDP**, **ddbSer**, **ddbVol**, **ddbDoc**. 
