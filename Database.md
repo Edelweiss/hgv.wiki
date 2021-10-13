@@ -1,5 +1,15 @@
 # Updating HGV’s mySQL database from a FileMaker XML dump
 
+## NEU*** mariaDB auf heiCloud-Rechner updaten
+
+Basismodul ausführen (lediglich Auflistung der verfügbaren Felder, kein Import)
+
+    bin/console app:parse-hgv-fmp
+
+Datensätze importieren
+
+    bin/console app:update-database
+
 ## Kochrezept zum Aktualisieren der Datenbestände
 
 1. Änderungen in der FileMaker 12 Datenbank durchführen
