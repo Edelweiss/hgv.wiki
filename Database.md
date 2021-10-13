@@ -1,14 +1,46 @@
 # Updating HGV’s mySQL database from a FileMaker XML dump
 
-## NEU*** mariaDB auf heiCloud-Rechner updaten
+## NEU*** Kochrezept zum Aktualisieren der Datenbestände in MariaDB auf heiCloud-Rechner
+
+1. Änderungen in der FileMaker 12 Datenbank durchführen
+  * Beim Ändern der Datensätze darauf achten, dass das Feld **_lastModified** gesetzt wird. Dies geschieht bei händischen Korrekturen automatisch. Nach einem Datenabgleich oder nach einem Import (z.B. über das Menü **Datei→Ablage→Daten importieren→Datei…**) muss es jedoch von Hand gesetzt werden (z.B. _24.06.2015_). 
+
+2. Daten aus FileMaker 12 Datenbank exportieren
+* geänderte Datensätze Aufrufen, z.B. mit einer Suche nach allen Datensätzen mit einem bestimmten Wert im Feld **_lastModified**
+* in Layout **Web** wechseln
+* im Menü **Ablage→Exportieren** klicken
+* im Dateidialog **hgvUpdate.xml** als Dateiname angeben and **XML** als Exporttyp wählen (**FMPXMLRESULT** - auf **Fortsetzen** klicken)
+* im Exportfeldfolge-Dialog **Aktuelles Layout ("Web")** und **Unicode (UTF-8)** auswählen, anschließend alle Felder kopieren und **Exportieren** klicken
+
+3. Exportierte XML-Daten auf dem Server speichern
+```
+scp hgvUpdate.xml ubuntu@123.456.789.012:/var/www/aquila/data/
+scp hgvUpdate.xml ubuntu@123.456.789.012:/var/www/aquila_dev/data/
+```
+
+4. Importskript über die Kommandozeile aufrufen
+
+Die Import-Datei wird unter dem Namen `hgvUpdate.xml` im Verzeichnis `/var/www/aquila_dev/data` bzw. `/var/www/aquila/data` erwartet. Das Verzeichis `data` steht nicht unter git-Versionskontrolle. Um die Datei zu importieren, per ssh auf dem Server einwählen, in das Verzeichnis für die HGV-Webseite wechseln und das Importskrip starten:
+
+```bash
+ssh ubuntu@123.456.789.012
+cd /var/www/aquila_dev
+cd /var/www/aquila
+bin/console app:update-database
+```
 
 Basismodul ausführen (lediglich Auflistung der verfügbaren Felder, kein Import)
+```bash
+bin/console app:parse-hgv-fmp
+```
 
-    bin/console app:parse-hgv-fmp
 
-Datensätze importieren
+***
 
-    bin/console app:update-database
+AB HIER ALT
+
+***
+
 
 ## Kochrezept zum Aktualisieren der Datenbestände
 
