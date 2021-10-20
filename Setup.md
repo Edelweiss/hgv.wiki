@@ -62,7 +62,31 @@ composer install
 
 # Setup database and database user
 
+Import table defintions and data and log into dbms:
+
+```bash
+mysql -u root -p < hgv.sql
+mysql -u root -p
+```
+
+Create user and grant privileges:
+
+```sql
+SELECT User FROM mysql.user;
+CREATE USER '<USERNAME>'@localhost IDENTIFIED BY '<PASSWORD>';
+GRANT ALL PRIVILEGES ON <DATABASE>.* TO '<USERNAME>'@'localhost' WITH GRANT OPTION;
+```
+
 # Recurring tasks
+
+## Update system
+
+Install updates and remove packages
+
+```bash
+sudo apt full-upgrade
+sudo reboot
+```
 
 ## Clearing the cache
 
