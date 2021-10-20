@@ -1,4 +1,21 @@
-## Manually create directories that are not under version control
+## Manually create files and directories that are not under version control
+
+### .env
+
+In the project’s root directory create a configuration file called `.env`
+
+```bash
+cd /var/www/aquila
+vi .env
+```
+
+There you can set the environment and the server secret, and configure the database connection:
+
+```dosini
+APP_ENV=<dev|test|prod>
+APP_SECRET=crypticlongsecretnumber
+DATABASE_URL="mysql://<USER>:<PASSWORD>@localhost:3306/<DATABASE>?serverVersion=15&charset=utf8"
+```
 
 ### data
 
