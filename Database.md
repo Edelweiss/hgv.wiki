@@ -53,6 +53,7 @@ Es wird die vollständige **HGV-Id** benötigt,also die TexIDLang, die aus **TM-
 
 Mit dem Server verbinden und die Datei unter `/var/www/aquila/data` ablegen.
 
+
 3. Löschskript über die Kommandozeile aufrufen
 
 Auf dem Server per ssh einwählen in das Verzeichnis für die HGV-Webseite wechseln und Löschskript starten:
