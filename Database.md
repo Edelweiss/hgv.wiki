@@ -53,6 +53,10 @@ Es wird die vollständige **HGV-Id** benötigt,also die TexIDLang, die aus **TM-
 
 Mit dem Server verbinden und die Datei unter `/var/www/aquila/data` ablegen.
 
+```
+scp hgvDelete.csv ubuntu@123.456.789.012:/var/www/aquila/data/
+scp hgvDelete.csv ubuntu@123.456.789.012:/var/www/aquila_dev/data/
+```
 
 3. Löschskript über die Kommandozeile aufrufen
 
@@ -63,6 +67,21 @@ ssh ubuntu@123.456.789.012
 cd /var/www/aquila_dev
 cd /var/www/aquila
 bin/console app:delete-records
+```
+
+## NEU*** Zusammenfassung der Konsolenbefehle
+
+Workflow für die Kommandozeile, um erst **dev** und anschließend **prod** zu aktualisieren unter der Vorraussetzung, dass `hgvUpdate.xml` und `hgvDelete.csv` bereits auf dem Server im data-Verzeichnis der dev environment gespeichert wurden (`/var/www/aquila_dev/data`):
+
+```bash
+    ssh ubuntu@123.456.789.012
+    cd /var/www/aquila_dev
+    sudo bin/console app:delete-records
+    sudo bin/console app:updage-database
+    sudo cp data/hgvUpdate.xml data/hgvDelete.csv ../aquila/data/
+    cd ../aquila
+    sudo bin/console app:delete-records
+    sudo bin/console app:updage-database
 ```
 
 ***
