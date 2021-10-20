@@ -34,6 +34,35 @@ Basismodul ausführen (lediglich Auflistung der verfügbaren Felder, kein Import
 bin/console app:parse-hgv-fmp
 ```
 
+## NEU*** Kochrezept zum Löschen von Datensätzen
+
+1. zu löschende Daten in einer CSV-Datei namens **hgvDelete.csv** sammeln
+
+Es wird die vollständige **HGV-Id** benötigt,also die TexIDLang, die aus **TM-Nr.**, **TexLett** und **Mehrfachkennung** besteht, z.B.
+
+```dosini
+    14073
+    40601a
+    40601b X
+    40601b Y
+    14074 X
+    14074 Y
+```
+
+2. CSV-Datei auf dem Server speichern
+
+Mit dem Server verbinden und die Datei unter `/var/www/aquila/data` ablegen.
+
+3. Löschskript über die Kommandozeile aufrufen
+
+Auf dem Server per ssh einwählen in das Verzeichnis für die HGV-Webseite wechseln und Löschskript starten:
+
+```bash
+ssh ubuntu@123.456.789.012
+cd /var/www/aquila_dev
+cd /var/www/aquila
+bin/console app:delete-records
+```
 
 ***
 
