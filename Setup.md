@@ -60,6 +60,8 @@ Load and create vendor packages and bundle files by initialising the project usi
 composer install
 ```
 
+# Setup database and database user
+
 # Recurring tasks
 
 ## Clearing the cache
