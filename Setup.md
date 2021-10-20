@@ -60,9 +60,9 @@ Load and create vendor packages and bundle files by initialising the project usi
 composer install
 ```
 
-## Recurring tasks
+# Recurring tasks
 
-### Clearing the cache
+## Clearing the cache
 
 ```bash
 sudo php bin/console cache:pool:clear cache.global_clearer
