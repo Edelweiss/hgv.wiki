@@ -1,3 +1,18 @@
+# Get the project code
+
+Get the source code from github and move it to a location where it can be handled by the webserver:
+
+```bash
+git clone git@github.com:Edelweiss/hgv.git
+git remote rename origin edelweiss
+git checkout --track -b symfony5_aquila edelweiss/symfony5
+git submodule update --init --recursive
+composer install
+sudo cp -r hgv /var/www/aquila
+cd /var/www
+sudo chown -R $USER:$USER /var/www/aquila
+```
+
 ## Manually create files and directories that are not under version control
 
 ### .env
@@ -36,3 +51,19 @@ The `data` folder is a lookup directory for pre-rendered HTML pages for DDB text
 see [[here|Cronjobs]] how to generate the HTML files
 
 see [[here|Database]] how to update the database
+
+### vendor
+
+Load and create vendor packages and bundle files by initialising the project using composer:
+
+```bash
+composer install
+```
+
+## Recurring tasks
+
+### Clearing the cache
+
+```bash
+sudo php bin/console cache:pool:clear cache.global_clearer
+```
