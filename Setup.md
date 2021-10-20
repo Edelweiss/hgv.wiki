@@ -57,6 +57,7 @@ see [[here|Database]] how to update the database
 Load and create vendor packages and bundle files by initialising the project using composer:
 
 ```bash
+cd /var/www/aquila
 composer install
 ```
 
@@ -91,5 +92,6 @@ sudo reboot
 ## Clearing the cache
 
 ```bash
+cd /var/www/aquila
 sudo php bin/console cache:pool:clear cache.global_clearer
 ```
