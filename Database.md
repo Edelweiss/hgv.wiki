@@ -77,11 +77,11 @@ Workflow für die Kommandozeile, um erst **dev** und anschließend **prod** zu a
     ssh ubuntu@123.456.789.012
     cd /var/www/aquila_dev
     sudo bin/console app:delete-records
-    sudo bin/console app:updage-database
+    sudo bin/console app:update-database
     sudo cp data/hgvUpdate.xml data/hgvDelete.csv ../aquila/data/
     cd ../aquila
     sudo bin/console app:delete-records
-    sudo bin/console app:updage-database
+    sudo bin/console app:update-database
 ```
 
 ***
