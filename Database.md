@@ -1,6 +1,94 @@
-# Updating HGV’s mySQL database from a FileMaker XML dump
+# Updating Aquila HGV’s mariaDB database from a Google Sheet CSV dump
 
-## NEU*** Kochrezept zum Aktualisieren der Datenbestände in MariaDB auf heiCloud-Rechner
+## NEU*** (EMPFOHLEN/AKTUELLER PROZESS) Kochrezept zum Aktualisieren der Datenbestände in MariaDB auf heiCloud-Rechner
+
+1. Neue Einträge und Änderungen im Google Sheet vornehmen
+* dabei kann das Tab »hgv« in folgendem Sheet als Vorlage benutzt werden, indem man den Inhalt löscht, die Formeln jedoch behält und gegebenfalls durch »Herunterziehen« auf weitere Zeilen überträgt
+https://docs.google.com/spreadsheets/d/12z4_rcNBrg-azyKu8DLfYbbOmr9tXrZMjZW2md7e2X4/edit#gid=63283008
+* in dem Sheet finden sich im Tab »Bedienungsanleitung« Hinweise zur Bedeutugn der Kopfzeilen sowie zur Handhabung der Felder
+* folgende Felder werden vom Import berücksichtigt
+** tm_id
+hgv_letter
+multiple_letter
+*hgv_id
+hgv_id_long
+(publication_tm)
+publication_long
+publication
+volume
+volume_extra
+number
+number_extra
+side
+material
+date_1
+date_2
+day_1
+day_2
+month_1
+month_2
+year_1
+year_2
+century_1
+century_2
+extra_1
+extra_2
+uncertain
+chron_minimum
+chron_maximum
+chron_global
+original_title
+content
+provenance
+provenance_type (noch nicht)
+place_name (noch nicht)
+nome (noch nicht)
+province (noch nicht)
+region (noch nicht)
+other_publication
+published_photo
+notes
+mentioned_dates
+image_link
+translations
+place (noch nicht)
+collection (noch nicht)
+inventory_number
+ddb_collection_hybrid
+ddb_volume_number
+ddb_document_number
+created
+
+2. Daten aus Google Sheet exportieren
+* geänderte Datensätze Aufrufen, z.B. mit einer Suche nach allen Datensätzen mit einem bestimmten Wert im Feld **_lastModified**
+* in Layout **Web** wechseln
+* im Menü **Ablage→Exportieren** klicken
+* im Dateidialog **hgvUpdate.xml** als Dateiname angeben and **XML** als Exporttyp wählen (**FMPXMLRESULT** - auf **Fortsetzen** klicken)
+* im Exportfeldfolge-Dialog **Aktuelles Layout ("Web")** und **Unicode (UTF-8)** auswählen, anschließend alle Felder kopieren und **Exportieren** klicken
+
+3. Exportierte XML-Daten auf dem Server speichern
+```
+scp hgv.fods ubuntu@123.456.789.012:/var/www/aquila/data/
+scp hgv.fods ubuntu@123.456.789.012:/var/www/aquila_dev/data/
+```
+
+4. Importskript über die Kommandozeile aufrufen
+
+Die Import-Datei wird unter dem Namen `hgvUpdate.xml` im Verzeichnis `/var/www/aquila_dev/data` bzw. `/var/www/aquila/data` erwartet. Das Verzeichis `data` steht nicht unter git-Versionskontrolle. Um die Datei zu importieren, per ssh auf dem Server einwählen, in das Verzeichnis für die HGV-Webseite wechseln und das Importskrip starten:
+
+```bash
+ssh ubuntu@123.456.789.012
+cd /var/www/aquila_dev
+cd /var/www/aquila
+bin/console app:update-database
+```
+
+Basismodul ausführen (lediglich Auflistung der verfügbaren Felder, kein Import)
+```bash
+bin/console app:parse-hgv-fmp
+```
+
+## NEU*** (ABER VOM PROZESS HER SCHON WIEDER VERALTET) Kochrezept zum Aktualisieren der Datenbestände in MariaDB auf heiCloud-Rechner
 
 1. Änderungen in der FileMaker 12 Datenbank durchführen
   * Beim Ändern der Datensätze darauf achten, dass das Feld **_lastModified** gesetzt wird. Dies geschieht bei händischen Korrekturen automatisch. Nach einem Datenabgleich oder nach einem Import (z.B. über das Menü **Datei→Ablage→Daten importieren→Datei…**) muss es jedoch von Hand gesetzt werden (z.B. _24.06.2015_). 
