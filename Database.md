@@ -7,9 +7,8 @@
 https://docs.google.com/spreadsheets/d/12z4_rcNBrg-azyKu8DLfYbbOmr9tXrZMjZW2md7e2X4/edit#gid=63283008
 * in dem Sheet finden sich im Tab »Bedienungsanleitung« Hinweise zur Bedeutugn der Kopfzeilen sowie zur Handhabung der Felder
 * folgende Felder werden vom Import berücksichtigt
- * tm_id / hgv_letter / multiple_letter / hgv_id_long
+  * tm_id / hgv_letter / multiple_letter / hgv_id_long
   * hgv_id (entspricht primary key der Tabelle hgv)
-  * (publication_tm)
   * publication_long / publication / volume / volume_extra / number / number_extra / side
   * material
   * date_1 / date_2
@@ -17,20 +16,12 @@ https://docs.google.com/spreadsheets/d/12z4_rcNBrg-azyKu8DLfYbbOmr9tXrZMjZW2md7e
   * day_2 / month_2 / year_2 / century_2 / extra_2
   * uncertain
   * chron_minimum / chron_maximum / chron_global
-  * original_title
-  * content
-  * provenance
-  * provenance_type (noch nicht)
-  * place_name (noch nicht)
-  * nome (noch nicht)
-  * province (noch nicht)
-  * region (noch nicht)
-  * other_publication
-  * published_photo
+  * original_title / content
+  * provenance / provenance_type (noch nicht) / place_name (noch nicht) / nome (noch nicht) / province (noch nicht) / region (noch nicht)
+  * other_publication / published_photo / translations
   * notes
   * mentioned_dates
   * image_link
-  * translations
   * place (noch nicht) / collection (noch nicht) / inventory_number
   * ddb_collection_hybrid / ddb_volume_number / ddb_document_number
   * created
