@@ -27,11 +27,15 @@ https://docs.google.com/spreadsheets/d/12z4_rcNBrg-azyKu8DLfYbbOmr9tXrZMjZW2md7e
   * created
 
 2. Daten aus Google Sheet exportieren
-* geänderte Datensätze Aufrufen, z.B. mit einer Suche nach allen Datensätzen mit einem bestimmten Wert im Feld **_lastModified**
-* in Layout **Web** wechseln
-* im Menü **Ablage→Exportieren** klicken
-* im Dateidialog **hgvUpdate.xml** als Dateiname angeben and **XML** als Exporttyp wählen (**FMPXMLRESULT** - auf **Fortsetzen** klicken)
-* im Exportfeldfolge-Dialog **Aktuelles Layout ("Web")** und **Unicode (UTF-8)** auswählen, anschließend alle Felder kopieren und **Exportieren** klicken
+
+eine mögliche Vorgehensweise, um ein Google Sheet in FODS-Format zu überführen bei minimaler Parametrierarbeit (z.B. anstatt die Datenzeile anzugeben, einfach  und alle fortfolgenden Spalten als Daten interpretiert werden dürfen, oder anstatt bei Import den Tab-Namen anzugeben, einfach das Tab `hgv` nennen):
+
+* Google Sheet (Tab `hgv`) öffnen, darauf achten, dass alle relevanten Datenfelder ausgefüllt wurden
+* Sheet exportieren, indem man über das Menü den Befehl `File > Download > Comma Separated File (.csv) auswählt`
+* heruntergeladene Datei mit LibreOffice öffnen, und über den Menübefehl `File > Save As… > Flat XML Format (.fods)` im `data`-Ordner des Aquila-Projekts unter dem Namen `hgv.fods` ablegen; für einfacheres Handling beim Import dabei folgende Konventionen beachten:
+  * den Tab mit den Daten in `hgv` umbenennen (zumeist der einzige Tab)
+  * die erste Zeile sollte die Spaltenüberschriften enthalten (also `tm_id`, `material`, `provenance`, usw.)
+  * die Daten sollten ab Zeile 2 beginnen (Leerzeilen erlaubt)
 
 3. Exportierte XML-Daten auf dem Server speichern
 ```
