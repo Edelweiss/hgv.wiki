@@ -101,7 +101,7 @@ git merge edelweiss/symfony5
 
 (for dev cd into /var/www/aquila_dev)
 
-## Clearing the cache
+## Clearing the application cache
 
 ```bash
 cd /var/www/aquila
