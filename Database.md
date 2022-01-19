@@ -30,8 +30,8 @@ https://docs.google.com/spreadsheets/d/12z4_rcNBrg-azyKu8DLfYbbOmr9tXrZMjZW2md7e
 
 eine mögliche Vorgehensweise, um ein Google Sheet in FODS-Format zu überführen bei minimaler Parametrierarbeit (z.B. anstatt die Datenzeile anzugeben, einfach  und alle fortfolgenden Spalten als Daten interpretiert werden dürfen, oder anstatt bei Import den Tab-Namen anzugeben, einfach das Tab `hgv` nennen):
 
-* Google Sheet (Tab `hgv`) öffnen, darauf achten, dass alle relevanten Datenfelder ausgefüllt wurden
-* Sheet exportieren, indem man über das Menü den Befehl `File > Download > Comma Separated File (.csv) auswählt`
+* Google Sheet öffnen, darauf achten, dass alle relevanten Datenfelder ausgefüllt wurden
+* Sheet exportieren über Menübefehl `File > Download > Comma Separated File (.csv)`
 * heruntergeladene Datei mit LibreOffice öffnen, und über den Menübefehl `File > Save As… > Flat XML Format (.fods)` im `data`-Ordner des Aquila-Projekts unter dem Namen `hgv.fods` ablegen; für einfacheres Handling beim Import dabei folgende Konventionen beachten:
   * den Tab mit den Daten in `hgv` umbenennen (zumeist der einzige Tab)
   * die erste Zeile sollte die Spaltenüberschriften enthalten (also `tm_id`, `material`, `provenance`, usw.)
@@ -45,7 +45,7 @@ scp hgv.fods ubuntu@123.456.789.012:/var/www/aquila_dev/data/
 
 4. Importskript über die Kommandozeile aufrufen
 
-Die Import-Datei wird unter dem Namen `hgvUpdate.xml` im Verzeichnis `/var/www/aquila_dev/data` bzw. `/var/www/aquila/data` erwartet. Das Verzeichis `data` steht nicht unter git-Versionskontrolle. Um die Datei zu importieren, per ssh auf dem Server einwählen, in das Verzeichnis für die HGV-Webseite wechseln und das Importskrip starten:
+Die Import-Datei wird unter dem Namen `hgv.fods` im Verzeichnis `/var/www/aquila_dev/data` bzw. `/var/www/aquila/data` erwartet. Das Verzeichis `data` steht nicht unter git-Versionskontrolle. Um die Datei zu importieren, per ssh auf dem Server einwählen, in das Verzeichnis für die HGV-Webseite wechseln und das Importskrip starten:
 
 ```bash
 ssh ubuntu@123.456.789.012
