@@ -89,9 +89,23 @@ sudo apt full-upgrade
 sudo reboot
 ```
 
+## Update application
+
+Get latest source code from git for [Aquila HGV](https://github.com/Edelweiss/hgv) and the update HTML files for [HGV Texte](https://github.com/Edelweiss/hgv.texte)
+
+```bash
+cd /var/www/aquila
+git fetch
+git merge edelweiss/symfony5
+```
+
+(for dev cd into /var/www/aquila_dev)
+
 ## Clearing the cache
 
 ```bash
 cd /var/www/aquila
 sudo php bin/console cache:pool:clear cache.global_clearer
 ```
+
+(for dev cd into /var/www/aquila_dev)
