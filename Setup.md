@@ -100,6 +100,7 @@ git merge edelweiss/symfony5
 composer update
 ```
 Do not run Composer as root/super user! See [Composer documentaion](https://getcomposer.org/root) for details
+
 (for dev cd into /var/www/aquila_dev)
 
 ## Clearing the application cache
@@ -107,7 +108,6 @@ Do not run Composer as root/super user! See [Composer documentaion](https://getc
 ```bash
 cd /var/www/aquila
 sudo php bin/console cache:pool:clear cache.global_clearer
-composer update
 ```
 
 (for dev cd into /var/www/aquila_dev)
