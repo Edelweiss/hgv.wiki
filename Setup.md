@@ -97,8 +97,9 @@ Get latest source code from git for [Aquila HGV](https://github.com/Edelweiss/hg
 cd /var/www/aquila
 git fetch
 git merge edelweiss/symfony5
+composer update
 ```
-
+Do not run Composer as root/super user! See [Composer documentaion](https://getcomposer.org/root) for details
 (for dev cd into /var/www/aquila_dev)
 
 ## Clearing the application cache
@@ -106,6 +107,7 @@ git merge edelweiss/symfony5
 ```bash
 cd /var/www/aquila
 sudo php bin/console cache:pool:clear cache.global_clearer
+composer update
 ```
 
 (for dev cd into /var/www/aquila_dev)
