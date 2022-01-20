@@ -103,6 +103,23 @@ Do not run Composer as root/super user! See [Composer documentaion](https://getc
 
 (for dev cd into /var/www/aquila_dev)
 
+## Update git submodule HGV.Texte
+
+first update in dev, commit and push; then pull in prod and update again (!?)
+
+```bash
+cd /var/www/aquila_dev
+git submodule update --remote
+git add public/texte
+git commit -m 'update HGV.Texte'
+git push edelweiss symfony5_papy:symfony5
+
+cd /var/www/aquila
+git fetch
+git merge edelweiss/symfony5
+git submodule update --remote
+```
+
 ## Clearing the application cache
 
 ```bash
