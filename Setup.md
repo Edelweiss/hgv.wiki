@@ -109,3 +109,10 @@ sudo php bin/console cache:pool:clear cache.global_clearer
 ```
 
 (for dev cd into /var/www/aquila_dev)
+
+## Show all available commands
+
+```bash
+cd /var/www/aquila
+php bin/console
+```
