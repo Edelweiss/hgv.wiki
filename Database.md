@@ -51,6 +51,7 @@ Die Import-Datei wird unter dem Namen `hgv.fods` im Verzeichnis `/var/www/aquila
 ssh ubuntu@123.456.789.012
 cd /var/www/aquila_dev
 cd /var/www/aquila
+bin/console app:update-records dry-run
 bin/console app:update-records
 ```
 
