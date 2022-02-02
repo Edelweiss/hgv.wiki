@@ -101,11 +101,16 @@ bin/console app:read-fods
 
 FODS- und CSV-Dateien (`hgv.fods` und `hgvDelete.csv`) in `data` von **dev** und **prod** speichern (in FODS-Datei Tabelle namens 'hgv'):
 
+* `hgv.fods` und `hgvDelete.csv`
+* **dev** und **prod**
+* Tabellenname in `hgv.fods` 'hgv'
+
 ```bash
-scp hgv.fods ubuntu@123.456.789.012:/var/www/aquila/data/
 scp hgv.fods ubuntu@123.456.789.012:/var/www/aquila_dev/data/
-scp hgvUpdate.xmls ubuntu@123.456.789.012:/var/www/aquila/data/
-scp hgvUpdate.xml ubuntu@123.456.789.012:/var/www/aquila_dev/data/
+scp hgv.fods ubuntu@123.456.789.012:/var/www/aquila/data/
+
+scp hgvDelete.csv ubuntu@123.456.789.012:/var/www/aquila_dev/data/
+scp hgvDelete.csv ubuntu@123.456.789.012:/var/www/aquila/data/
 ```
 Auf dem Server Lösch- und Updatekommandos ausführen:
 
