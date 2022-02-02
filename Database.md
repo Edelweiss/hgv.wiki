@@ -1,6 +1,8 @@
-# Updating Aquila HGV’s mariaDB database from a Google Sheet CSV dump
+# Updating Aquila HGV’s MariaDB database from a Google Sheet CSV dump
 
-## NEU*** (EMPFOHLEN/AKTUELLER PROZESS) Kochrezept zum Aktualisieren der Datenbestände in MariaDB auf heiCloud-Rechner
+## Aktualisieren der Datenbestände in MariaDB auf heiCloud-Rechner
+
+(EMPFOHLEN/AKTUELLER PROZESS)
 
 1. Neue Einträge und Änderungen im Google Sheet vornehmen
 * dabei kann das Tab »hgv« in folgendem Sheet als Vorlage benutzt werden, indem man den Inhalt löscht, die Formeln jedoch behält und gegebenfalls durch »Herunterziehen« auf weitere Zeilen überträgt
@@ -60,7 +62,9 @@ Basismodul ausführen (lediglich Auflistung der verfügbaren Felder, kein Import
 bin/console app:read-fods
 ```
 
-## NEU*** (ABER VOM PROZESS HER SCHON WIEDER VERALTET) Kochrezept zum Aktualisieren der Datenbestände in MariaDB auf heiCloud-Rechner
+## Aktualisieren der Datenbestände in MariaDB auf heiCloud-Rechner
+
+(NEU, ABER VOM PROZESS HER SCHON WIEDER VERALTET)
 
 1. Änderungen in der FileMaker 12 Datenbank durchführen
   * Beim Ändern der Datensätze darauf achten, dass das Feld **_lastModified** gesetzt wird. Dies geschieht bei händischen Korrekturen automatisch. Nach einem Datenabgleich oder nach einem Import (z.B. über das Menü **Datei→Ablage→Daten importieren→Datei…**) muss es jedoch von Hand gesetzt werden (z.B. _24.06.2015_). 
