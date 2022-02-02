@@ -1,6 +1,6 @@
-# Updating Aquila HGV’s MariaDB database from a Google Sheet CSV dump
+# Import von Daten aus Google Sheet
 
-## Aktualisieren der Datenbestände in MariaDB auf heiCloud-Rechner
+Aktualisieren der Datenbestände in MariaDB auf heiCloud-Rechner aus einem Google Sheet
 
 (EMPFOHLEN/AKTUELLER PROZESS)
 
@@ -62,7 +62,9 @@ Basismodul ausführen (lediglich Auflistung der verfügbaren Felder, kein Import
 bin/console app:read-fods
 ```
 
-## Aktualisieren der Datenbestände in MariaDB auf heiCloud-Rechner
+# Import von Daten aus FileMaker 12
+
+Aktualisieren der Datenbestände in MariaDB auf heiCloud-Rechner
 
 (NEU, ABER VOM PROZESS HER SCHON WIEDER VERALTET)
 
@@ -98,7 +100,7 @@ Basismodul ausführen (lediglich Auflistung der verfügbaren Felder, kein Import
 bin/console app:parse-hgv-fmp
 ```
 
-### NEU*** Kochrezept zum Löschen von Datensätzen
+## Kochrezept zum Löschen von Datensätzen
 
 1. zu löschende Daten in einer CSV-Datei namens **hgvDelete.csv** sammeln
 
@@ -133,7 +135,7 @@ cd /var/www/aquila
 bin/console app:delete-records
 ```
 
-### NEU*** Zusammenfassung der Konsolenbefehle
+## Zusammenfassung der Konsolenbefehle
 
 Workflow für die Kommandozeile, um erst **dev** und anschließend **prod** zu aktualisieren unter der Vorraussetzung, dass `hgvUpdate.xml` und `hgvDelete.csv` bereits auf dem Server im data-Verzeichnis der dev environment gespeichert wurden (`/var/www/aquila_dev/data`):
 
