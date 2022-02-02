@@ -1,6 +1,4 @@
-# Symfony 2
-
-
+# Datenbank unter Symfony 2 aktualisieren
 
 ## Kochrezept zum Aktualisieren der Datenbestände
 
