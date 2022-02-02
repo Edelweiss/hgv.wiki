@@ -103,7 +103,7 @@ FODS- und CSV-Dateien (`hgv.fods` und `hgvDelete.csv`) in `data` von **dev** und
 
 * `hgv.fods` und `hgvDelete.csv`
 * **dev** und **prod**
-* Tabellenname in `hgv.fods` 'hgv'
+* Tabellenname in `hgv.fods` _hgv_
 
 ```bash
 scp hgv.fods ubuntu@123.456.789.012:/var/www/aquila_dev/data/
