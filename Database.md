@@ -97,7 +97,7 @@ Basismodul ausführen (lediglich Auflistung der verfügbaren Felder, kein Import
 bin/console app:read-fods
 ```
 
-## Zusammenfassung der Konsolenbefehle
+## Zusammenfassung
 
 Workflow für die Kommandozeile, um erst **dev** und anschließend **prod** zu aktualisieren unter der Vorraussetzung, dass `hgvUpdate.xml` und `hgvDelete.csv` bereits auf dem Server im data-Verzeichnis der dev environment gespeichert wurden (`/var/www/aquila_dev/data`):
 
@@ -152,7 +152,7 @@ Basismodul ausführen (lediglich Auflistung der verfügbaren Felder, kein Import
 bin/console app:parse-hgv-fmp
 ```
 
-## Zusammenfassung der Konsolenbefehle
+## Zusammenfassung
 
 Workflow für die Kommandozeile, um erst **dev** und anschließend **prod** zu aktualisieren unter der Vorraussetzung, dass `hgvUpdate.xml` und `hgvDelete.csv` bereits auf dem Server im data-Verzeichnis der dev environment gespeichert wurden (`/var/www/aquila_dev/data`):
 
