@@ -75,7 +75,7 @@ eine mögliche Vorgehensweise, um ein Google Sheet in FODS-Format zu überführe
   * die Daten sollten ab Zeile 2 beginnen (Leerzeilen erlaubt)
 
 3. Exportierte XML-Daten auf dem Server speichern
-```
+```bash
 scp hgv.fods ubuntu@123.456.789.012:/var/www/aquila/data/
 scp hgv.fods ubuntu@123.456.789.012:/var/www/aquila_dev/data/
 ```
@@ -99,7 +99,15 @@ bin/console app:read-fods
 
 ## Zusammenfassung
 
-Workflow für die Kommandozeile, um erst **dev** und anschließend **prod** zu aktualisieren unter der Vorraussetzung, dass `hgvUpdate.xml` und `hgvDelete.csv` bereits auf dem Server im data-Verzeichnis der dev environment gespeichert wurden (`/var/www/aquila_dev/data`):
+FODS- und CSV-Dateien (`hgv.fods` und `hgvDelete.csv`) in `data` von **dev** und **prod** speichern (in FODS-Datei Tabelle namens 'hgv'):
+
+```bash
+scp hgv.fods ubuntu@123.456.789.012:/var/www/aquila/data/
+scp hgv.fods ubuntu@123.456.789.012:/var/www/aquila_dev/data/
+scp hgvUpdate.xmls ubuntu@123.456.789.012:/var/www/aquila/data/
+scp hgvUpdate.xml ubuntu@123.456.789.012:/var/www/aquila_dev/data/
+```
+Auf dem Server Lösch- und Updatekommandos ausführen:
 
 ```bash
     ssh ubuntu@123.456.789.012
