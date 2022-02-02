@@ -1,4 +1,4 @@
-# Löschen von Datensätzen über CSV
+# Löschen über CSV
 
 1. zu löschende Daten in einer CSV-Datei namens **hgvDelete.csv** sammeln
 
@@ -33,7 +33,7 @@ cd /var/www/aquila
 bin/console app:delete-records
 ```
 
-# Import von Daten aus Google Sheet
+# Import aus Google Sheet
 
 Aktualisieren der Datenbestände in MariaDB auf heiCloud-Rechner aus einem Google Sheet
 
@@ -97,7 +97,7 @@ Basismodul ausführen (lediglich Auflistung der verfügbaren Felder, kein Import
 bin/console app:read-fods
 ```
 
-# Import von Daten aus FileMaker 12
+# Import aus FileMaker 12
 
 Aktualisieren der Datenbestände in MariaDB auf heiCloud-Rechner
 
