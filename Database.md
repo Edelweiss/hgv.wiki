@@ -5,12 +5,12 @@
 Es wird die vollständige **HGV-Id** benötigt,also die TexIDLang, die aus **TM-Nr.**, **TexLett** und **Mehrfachkennung** besteht, z.B.
 
 ```dosini
-    14073
-    40601a
-    40601b X
-    40601b Y
-    14074 X
-    14074 Y
+14073
+40601a
+40601b X
+40601b Y
+14074 X
+14074 Y
 ```
 
 2. CSV-Datei auf dem Server speichern
@@ -115,16 +115,19 @@ scp hgvDelete.csv ubuntu@123.456.789.012:/var/www/aquila/data/
 Auf dem Server Lösch- und Updatekommandos ausführen:
 
 ```bash
-    ssh ubuntu@123.456.789.012
-    cd /var/www/aquila_dev
-    bin/console app:delete-records
-    bin/console app:update-records dry-run
-    bin/console app:update-records
-    sudo cp data/hgvUpdate.xml data/hgvDelete.csv ../aquila/data/
-    cd ../aquila
-    bin/console app:delete-records
-    bin/console app:update-records dry-run
-    bin/console app:update-records
+ssh ubuntu@123.456.789.012
+
+cd /var/www/aquila_dev
+bin/console app:delete-records
+bin/console app:update-records dry-run
+bin/console app:update-records
+
+sudo cp data/hgvUpdate.xml data/hgvDelete.csv ../aquila/data/
+
+cd ../aquila
+bin/console app:delete-records
+bin/console app:update-records dry-run
+bin/console app:update-records
 ```
 
 # Import aus FileMaker 12
@@ -170,12 +173,12 @@ bin/console app:parse-hgv-fmp
 Workflow für die Kommandozeile, um erst **dev** und anschließend **prod** zu aktualisieren unter der Vorraussetzung, dass `hgvUpdate.xml` und `hgvDelete.csv` bereits auf dem Server im data-Verzeichnis der dev environment gespeichert wurden (`/var/www/aquila_dev/data`):
 
 ```bash
-    ssh ubuntu@123.456.789.012
-    cd /var/www/aquila_dev
-    sudo bin/console app:delete-records
-    sudo bin/console app:update-database
-    sudo cp data/hgvUpdate.xml data/hgvDelete.csv ../aquila/data/
-    cd ../aquila
-    sudo bin/console app:delete-records
-    sudo bin/console app:update-database
+ssh ubuntu@123.456.789.012
+cd /var/www/aquila_dev
+sudo bin/console app:delete-records
+sudo bin/console app:update-database
+sudo cp data/hgvUpdate.xml data/hgvDelete.csv ../aquila/data/
+cd ../aquila
+sudo bin/console app:delete-records
+sudo bin/console app:update-database
 ```
