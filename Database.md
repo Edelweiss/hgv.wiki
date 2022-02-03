@@ -128,6 +128,8 @@ cd ../aquila
 bin/console app:delete-records
 bin/console app:update-records dry-run
 bin/console app:update-records
+
+cp data/hgv.fods data/hgv_11-01-2022.fods
 ```
 
 # Import aus FileMaker 12
