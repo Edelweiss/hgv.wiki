@@ -20,6 +20,10 @@ Checkout [paplio](https://github.com/papyri/navigator/tree/paplio) branch of [na
 
 /home/ubuntu/navigator/paplio/pn-xslt/MakeAquila.xsl
 
+```
+java net.sf.saxon.Transform -o:TT.html -it:GENERATE-HTML-SNIPPETS -xsl:MakeAquila.xsl collection=ddbdp line-inc=5 >> TT 2>&1
+```
+
 ## DDB Text and HGV Translation
 
 **Source**
