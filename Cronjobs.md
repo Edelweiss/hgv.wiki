@@ -27,8 +27,12 @@ Checkout [paplio](https://github.com/papyri/navigator/tree/paplio) branch of [na
 * /home/ubuntu/idp.data/papyri/aquila/HGV_trans_EpiDoc/
 
 **Target**
-* /home/ubuntu/idp.data/papyri/aquila/DDB_EpiDoc_XML_HTML/
-* /home/ubuntu/idp.data/papyri/aquila/HGV_trans_EpiDoc_HTML/
+* idp.data (target of transformation)
+  * /home/ubuntu/idp.data/papyri/aquila/DDB_EpiDoc_XML_HTML/
+  * /home/ubuntu/idp.data/papyri/aquila/HGV_trans_EpiDoc_HTML/
+* Aquila (copy of idp.data)
+  * /var/www/aquila/data/DDB_EpiDoc_HTML/
+  * /var/www/aquila/data/HGV_trans_EpiDoc_HTML/
 
 
 
