@@ -33,13 +33,16 @@ Checkout [paplio](https://github.com/papyri/navigator/tree/paplio) branch of [na
 
 ### run transformation
 
-/var/www/aquila_dev/script/updateTextSnippets.sh
+* shell script for cron job
+  * /var/www/aquila/script/updateTextSnippets.sh
+* xslt script for transformation
+  * /home/ubuntu/navigator/paplio/pn-xslt/MakeAquila.xsl
 
-/home/ubuntu/navigator/paplio/pn-xslt/MakeAquila.xsl
 **Java**
 ```
 java net.sf.saxon.Transform -o:TT.html -it:GENERATE-HTML-SNIPPETS -xsl:MakeAquila.xsl collection=ddbdp line-inc=5 >> TT 2>&1
 ```
+
 **C**
 ```
 ~/tmp/libsaxon-HEC-11.3/command/transform -o:TT.html -it:GENERATE-HTML-SNIPPETS -xsl:pn-xslt/MakeAquila.xsl collection=ddbdp line-inc=5
