@@ -12,6 +12,19 @@ Homepage for download und documentation
 * [Download](https://www.saxonica.com/download/c.xml)
 * [Documentation](https://www.saxonica.com/saxon-c/documentation11/index.html)
 
+```
+scp libsaxon-HEC-setup64-v11.3.zip ubuntu@129.206.4.62:~/tmp/
+sudo unzip libsaxon-HEC-setup64-v11.3.zip 
+cd libsaxon-HEC-11.3/
+sudo cp libsaxonhec.so /usr/lib/.
+sudo cp -r rt /usr/lib/.
+sudo cp -r saxon-data /usr/lib/.
+export SAXONC_HOME=/usr/lib
+
+cd command/
+sudo ./buildhec-command.sh
+```
+
 ### Navigator
 
 Checkout [paplio](https://github.com/papyri/navigator/tree/paplio) branch of [navigator](https://github.com/papyri/navigator) and add Stylesheets from [papyri](https://github.com/papyri/Stylesheets) or [EpiDoc](https://github.com/EpiDoc/Stylesheets)
