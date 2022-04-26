@@ -8,7 +8,7 @@ update idp.data and generate HTML files for DDB texts and HGV translations to be
 
 ### SaxonC
 
-Homepage Download und Documentation
+Homepage for download und documentation
 * [Download](https://www.saxonica.com/download/c.xml)
 * [Documentation](https://www.saxonica.com/saxon-c/documentation11/index.html)
 
