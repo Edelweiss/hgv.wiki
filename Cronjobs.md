@@ -31,7 +31,11 @@ git clone git@github.com:papyri/Stylesheets.git epidoc-xslt
 
 ## Run
 
-### update idp.data, navigator and EpiDoc xslt (Stylesheets)
+### update repositories
+
+* idp.data
+* navigator
+* EpiDoc xslt (Stylesheets)
 
 ### run transformation
 
