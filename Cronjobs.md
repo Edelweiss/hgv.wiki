@@ -18,6 +18,10 @@ Checkout [paplio](https://github.com/papyri/navigator/tree/paplio) branch of [na
 
 ## Run
 
+update idp.data and navigator
+
+run transformation
+
 /home/ubuntu/navigator/paplio/pn-xslt/MakeAquila.xsl
 
 ```
