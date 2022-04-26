@@ -29,17 +29,22 @@ Checkout [paplio](https://github.com/papyri/navigator/tree/paplio) branch of [na
 
 ## Run
 
-update idp.data and navigator
+### update idp.data, navigator and EpiDoc xslt (Stylesheets)
 
-run transformation
+### run transformation
 
 /var/www/aquila_dev/script/updateTextSnippets.sh
 
 /home/ubuntu/navigator/paplio/pn-xslt/MakeAquila.xsl
-
+**Java**
 ```
 java net.sf.saxon.Transform -o:TT.html -it:GENERATE-HTML-SNIPPETS -xsl:MakeAquila.xsl collection=ddbdp line-inc=5 >> TT 2>&1
 ```
+**C**
+```
+~/tmp/libsaxon-HEC-11.3/command/transform -o:TT.html -it:GENERATE-HTML-SNIPPETS -xsl:pn-xslt/MakeAquila.xsl collection=ddbdp line-inc=5
+```
+
 
 ## DDB Text and HGV Translation
 
