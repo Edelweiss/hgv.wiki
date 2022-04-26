@@ -6,6 +6,17 @@ update idp.data and generate HTML files for DDB texts and HGV translations to be
 
 ## Setup
 
+### SaxonC
+
+Homepage Download und Documentation
+* [Download](https://www.saxonica.com/download/c.xml)
+* [Documentation](https://www.saxonica.com/saxon-c/documentation11/index.html)
+
+### Navigator
+
+Checkout [paplio](https://github.com/papyri/navigator/tree/paplio) branch of [navigator](https://github.com/papyri/navigator) and add Stylesheets from [papyri](https://github.com/papyri/Stylesheets) or [EpiDoc](https://github.com/EpiDoc/Stylesheets)
+
+
 ```bash
 cd ~
 mkdir navigator
@@ -17,15 +28,6 @@ git checkout --track -b paplio_papy  papyri/paplio
 git clone git@github.com:papyri/Stylesheets.git epidoc-xslt
 ```
 
-### SaxonC
-
-Homepage Download und Documentation
-* [Download](https://www.saxonica.com/download/c.xml)
-* [Documentation](https://www.saxonica.com/saxon-c/documentation11/index.html)
-
-### Navigator
-
-Checkout [paplio](https://github.com/papyri/navigator/tree/paplio) branch of [navigator](https://github.com/papyri/navigator)
 
 ## Run
 
