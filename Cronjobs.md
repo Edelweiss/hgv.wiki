@@ -22,6 +22,8 @@ update idp.data and navigator
 
 run transformation
 
+/var/www/aquila_dev/script/updateTextSnippets.sh
+
 /home/ubuntu/navigator/paplio/pn-xslt/MakeAquila.xsl
 
 ```
