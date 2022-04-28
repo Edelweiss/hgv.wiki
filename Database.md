@@ -106,8 +106,8 @@ FODS- und CSV-Dateien (`hgv.fods` und `hgvDelete.csv`) in `data` von **dev** und
 * Tabellenname in `hgv.fods` _hgv_
 
 ```bash
-scp hgv.fods ubuntu@123.456.789.012:/var/www/aquila_dev/data/
-scp hgv.fods ubuntu@123.456.789.012:/var/www/aquila/data/
+scp HGV.fods ubuntu@123.456.789.012:/var/www/aquila_dev/data/hgv.fods
+scp HGV.fods ubuntu@123.456.789.012:/var/www/aquila/data/hgv.fods
 
 scp hgvDelete.csv ubuntu@123.456.789.012:/var/www/aquila_dev/data/
 scp hgvDelete.csv ubuntu@123.456.789.012:/var/www/aquila/data/
@@ -122,14 +122,16 @@ bin/console app:delete-records
 bin/console app:update-records dry-run
 bin/console app:update-records
 
-sudo cp data/hgvUpdate.xml data/hgvDelete.csv ../aquila/data/
+sudo cp data/hgvDelete.csv ../aquila/data/
+sudo cp data/hgv.fods ../aquila/data/
 
 cd ../aquila
 bin/console app:delete-records
 bin/console app:update-records dry-run
 bin/console app:update-records
 
-cp data/hgv.fods data/hgv_11-01-2022.fods
+sudo cp data/hgv.fods data/hgv_2022-01-18.fods
+
 ```
 
 # Import aus FileMaker 12
@@ -179,7 +181,10 @@ ssh ubuntu@123.456.789.012
 cd /var/www/aquila_dev
 sudo bin/console app:delete-records
 sudo bin/console app:update-database
-sudo cp data/hgvUpdate.xml data/hgvDelete.csv ../aquila/data/
+
+sudo cp data/hgvDelete.csv ../aquila/data/
+sudo cp data/hgv.fods ../aquila/data/
+
 cd ../aquila
 sudo bin/console app:delete-records
 sudo bin/console app:update-database
