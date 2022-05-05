@@ -68,6 +68,8 @@ java net.sf.saxon.Transform -o:TT.html -it:GENERATE-HTML-SNIPPETS -xsl:MakeAquil
 ```
 cd navigator/paplio
 ~/tmp/libsaxon-HEC-11.3/command/transform -o:TT.html -it:GENERATE-HTML-SNIPPETS -xsl:pn-xslt/MakeAquila.xsl collection=ddbdp line-inc=5
+sudo rsync -a ~/idp.data/papyri/aquila/DDB_EpiDoc_HTML/ /var/www/aquila/data/DDB_EpiDoc_HTML
+sudo rsync -a ~/idp.data/papyri/aquila/HGV_trans_EpiDoc_HTML/ /var/www/aquila/data/HGV_trans_EpiDoc_HTML
 ```
 
 
