@@ -106,6 +106,7 @@ FODS- und CSV-Dateien (`hgv.fods` und `hgvDelete.csv`) in `data` von **dev** und
 * Tabellenname in `hgv.fods` _hgv_
 
 ```bash
+(cd ~/projects/xWalk/data)
 scp HGV.fods ubuntu@123.456.789.012:/var/www/aquila_dev/data/hgv.fods
 scp HGV.fods ubuntu@123.456.789.012:/var/www/aquila/data/hgv.fods
 
