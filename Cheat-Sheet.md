@@ -9,6 +9,9 @@ sudo apt full-upgrade
 sudo reboot
 ```
 
+# git
+**Niemals** `git`-Kommandos als root-Nutzer oder mit dem sudo-Befehl ausführen.
+
 # Update application
 
 Get latest source code from git for [Aquila HGV](https://github.com/Edelweiss/hgv) and the update HTML files for [HGV Texte](https://github.com/Edelweiss/hgv.texte)
