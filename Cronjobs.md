@@ -1,3 +1,20 @@
+# Commands and Logs
+
+Für Aquila-HGV ist derzeit nur noch ein Cronjob relevant, das MakeAquila-XSLT-Skript des Navigators bzw. `updateTextSnippets.sh`, die Transformation von TEI-XML nach HTML für die Anzeige von DDB-Texten und HGV-Übersetzungen innerhalb der Aquila-HGV-Webpräsenz.
+
+**Cron jobs editieren, auflisten**
+
+```bash
+crontab -e
+crontab -l
+```
+
+**Logs auslesen**
+
+```bash
+grep CRON /var/log/syslog
+```
+
 # Navigator MakeAquila
 
 run daily
