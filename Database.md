@@ -41,9 +41,9 @@ Aktualisieren der Datenbestände in MariaDB auf heiCloud-Rechner aus einem Googl
 
 ## 1. Neue Einträge und Änderungen im Google Sheet vornehmen
 
-* Vorlage [HGV xWalk Mastertemplate](https://docs.google.com/spreadsheets/d/1vPN7a2-1GZVjp-quJHf5lONlGCZP4tHPAJaYlifFTWs/edit#gid=606822116) kopieren `File > Copy Sheet` und einträge in Tab »HGV« vornehmen
+* Vorlage [HGV xWalk Mastertemplate](https://docs.google.com/spreadsheets/d/1vPN7a2-1GZVjp-quJHf5lONlGCZP4tHPAJaYlifFTWs/edit#gid=606822116) kopieren `File > Copy Sheet` und einträge in Tab »HGV« vornehmen.
 * Falls das Sheet zu wenig Zeilen enthält, können durch »Herunterziehen« weitere Zeilen hinzugefügt werden. Durch das »Herunterziehen« werden die Formeln übertragen.
-* In dem Sheet finden sich im Tab »Bedienungsanleitung« Hinweise zur Bedeutung der Kopfzeilen sowie zur Handhabung der Felder
+* In dem Sheet finden sich im Tab »Bedienungsanleitung« Hinweise zur Bedeutung der Kopfzeilen sowie zur Handhabung der Felder.
 * Eingaben erfolgen normalerweise nur in weiße Felder; graue Felder werden berechnet, können aber, falls die Berechnung nicht den Wünschen entspricht, händisch überschrieben werden.
 * Zusammengehörige Blocks werden durch die gleiche Farbe in der Überschriftenzeile angezeigt, z. B. blau für Ids, rot für Publikation, grün für Datumsangaben, blau für Ortsangaben, orange für Inventarisierung; ein Teil der Felder innerhalb eines Block sind in der Regel weiß, ein anderer Teil grau.
 * folgende Felder werden vom Import berücksichtigt
