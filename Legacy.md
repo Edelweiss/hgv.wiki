@@ -86,7 +86,7 @@ Wenn etwas mit dem Import schief gehen sollte, weil die XML-Datei ein ungültige
       * search for "*" in this field (number of hits will be bigger than in the "neue Korrekturen" file because of Alternativdatierungen etc)
   *  use **Passende Datensätze in Ergebnismenge akt** and match on **TexIDLang** and import
 
-# Import aus FileMaker 12
+# Symfony 5 - Import aus FileMaker 12
 
 Aktualisieren der Datenbestände in MariaDB auf heiCloud-Rechner
 
