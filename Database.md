@@ -103,7 +103,7 @@ bin/console app:read-fods
 
 ## Zusammenfassung
 
-FODS- und CSV-Dateien (`HGV.fods` und `hgvDelete.csv`) in `data` von **dev** und **prod** speichern (in FODS-Datei Tabelle namens 'hgv'):
+FODS- und CSV-Dateien (`HGV.fods` und `hgvDelete.csv`) in `data` von **dev** und **prod** speichern (in FODS-Datei Tabelle namens 'HGV'):
 
 * `HGV.fods` und `hgvDelete.csv`
 * **dev** und **prod**
@@ -135,8 +135,6 @@ bin/console app:delete-records
 bin/console app:update-records dry-run
 bin/console app:update-records
 
-sudo cp data/HGV.fods data/hgv_2022-01-18.fods
+sudo cp data/HGV.fods data/HGV_2022-01-18.fods
 
 ```
-
-
