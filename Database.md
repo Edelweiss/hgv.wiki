@@ -40,9 +40,11 @@ Aktualisieren der Datenbestände in MariaDB auf heiCloud-Rechner aus einem Googl
 (EMPFOHLEN/AKTUELLER PROZESS)
 
 1. Neue Einträge und Änderungen im Google Sheet vornehmen
-* dabei kann das Tab »hgv« in folgendem Sheet als Vorlage benutzt werden, indem man den Inhalt löscht, die Formeln jedoch behält und gegebenfalls durch »Herunterziehen« auf weitere Zeilen überträgt
-https://docs.google.com/spreadsheets/d/12z4_rcNBrg-azyKu8DLfYbbOmr9tXrZMjZW2md7e2X4/edit#gid=63283008
-* in dem Sheet finden sich im Tab »Bedienungsanleitung« Hinweise zur Bedeutugn der Kopfzeilen sowie zur Handhabung der Felder
+* Vorlage [HGV xWalk Mastertemplate](https://docs.google.com/spreadsheets/d/1vPN7a2-1GZVjp-quJHf5lONlGCZP4tHPAJaYlifFTWs/edit#gid=606822116) kopieren `File > Copy Sheet` und einträge in Tab »HGV« vornehmen
+* Falls das Sheet zu wenig Zeilen enthält, können durch »Herunterziehen« weitere Zeilen hinzugefügt werden. Durch das »Herunterziehen« werden die Formeln übertragen.
+* In dem Sheet finden sich im Tab »Bedienungsanleitung« Hinweise zur Bedeutung der Kopfzeilen sowie zur Handhabung der Felder
+* Eingaben erfolgen normalerweise nur in weiße Felder; graue Felder werden berechnet, können aber, falls die Berechnung nicht den Wünschen entspricht, händisch überschrieben werden.
+* Zusammengehörige Blocks werden durch die gleiche Farbe in der Überschriftenzeile angezeigt, z. B. blau für Ids, rot für Publikation, grün für Datumsangaben, blau für Ortsangaben, orange für Inventarisierung; ein Teil der Felder innerhalb eines Block sind in der Regel weiß, ein anderer Teil grau.
 * folgende Felder werden vom Import berücksichtigt
   * tm_id / hgv_letter / multiple_letter / hgv_id_long
   * hgv_id (entspricht primary key der Tabelle hgv)
@@ -65,12 +67,12 @@ https://docs.google.com/spreadsheets/d/12z4_rcNBrg-azyKu8DLfYbbOmr9tXrZMjZW2md7e
 
 2. Daten aus Google Sheet exportieren
 
-eine mögliche Vorgehensweise, um ein Google Sheet in FODS-Format zu überführen bei minimaler Parametrierarbeit (z.B. anstatt die Datenzeile anzugeben, einfach  und alle fortfolgenden Spalten als Daten interpretiert werden dürfen, oder anstatt bei Import den Tab-Namen anzugeben, einfach das Tab `hgv` nennen):
+eine mögliche Vorgehensweise, um ein Google Sheet in FODS-Format zu überführen bei minimaler Parametrierarbeit (z.B. anstatt die Datenzeile anzugeben, einfach  und alle fortfolgenden Spalten als Daten interpretiert werden dürfen, oder anstatt bei Import den Tab-Namen anzugeben, einfach das Tab `HGV` nennen):
 
 * Google Sheet öffnen, darauf achten, dass alle relevanten Datenfelder ausgefüllt wurden
 * Sheet exportieren über Menübefehl `File > Download > Comma Separated File (.csv)`
 * heruntergeladene Datei mit LibreOffice öffnen, und über den Menübefehl `File > Save As… > Flat XML ODF Spreadsheet (.fods)` im `data`-Ordner des Aquila-Projekts unter dem Namen `hgv.fods` ablegen; für einfacheres Handling beim Import dabei folgende Konventionen beachten:
-  * den Tab mit den Daten in `hgv` umbenennen (zumeist der einzige Tab)
+  * den Tab mit den Daten in `HGV` umbenennen (zumeist der einzige Tab)
   * die erste Zeile sollte die Spaltenüberschriften enthalten (also `tm_id`, `material`, `provenance`, usw.)
   * die Daten sollten ab Zeile 2 beginnen (Leerzeilen erlaubt)
 
