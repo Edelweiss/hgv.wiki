@@ -142,3 +142,5 @@ sudo cp data/HGV.fods data/HGV_2022-01-18.fods
 # Weiter mit HGV.Texte
 
 Falls neue Texte dazugekommen sind, müssen für diese auch Einträge in [HGV.Texte](https://github.com/Edelweiss/hgv.texte/wiki) vorgenommen werden.
+
+Wenn es neue commits in HGV.Texte gibt, müssen die [git submodules von HGV.Texte](https://github.com/Edelweiss/hgv/wiki/Cheat-Sheet#update-git-submodule-hgvtexte) aktualisiert werden.
