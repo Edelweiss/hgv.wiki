@@ -72,7 +72,7 @@ eine mögliche Vorgehensweise, um ein Google Sheet in FODS-Format zu überführe
 
 * Google Sheet öffnen, darauf achten, dass alle relevanten Datenfelder ausgefüllt wurden
 * Sheet exportieren über Menübefehl `File > Download > Comma Separated File (.csv)`
-* heruntergeladene Datei mit LibreOffice öffnen, und über den Menübefehl `File > Save As… > Flat XML ODF Spreadsheet (.fods)` im `data`-Ordner des Aquila-Projekts unter dem Namen `hgv.fods` ablegen; für einfacheres Handling beim Import dabei folgende Konventionen beachten:
+* heruntergeladene Datei mit LibreOffice öffnen, und über den Menübefehl `File > Save As… > Flat XML ODF Spreadsheet (.fods)` im `data`-Ordner des Aquila-Projekts unter dem Namen `HGV.fods` ablegen; für einfacheres Handling beim Import dabei folgende Konventionen beachten:
   * den Tab mit den Daten in `HGV` umbenennen (zumeist der einzige Tab)
   * die erste Zeile sollte die Spaltenüberschriften enthalten (also `tm_id`, `material`, `provenance`, usw.)
   * die Daten sollten ab Zeile 2 beginnen (Leerzeilen erlaubt)
@@ -80,13 +80,13 @@ eine mögliche Vorgehensweise, um ein Google Sheet in FODS-Format zu überführe
 ## 3. Exportierte XML-Daten auf dem Server speichern
 
 ```bash
-scp hgv.fods ubuntu@123.456.789.012:/var/www/aquila/data/
-scp hgv.fods ubuntu@123.456.789.012:/var/www/aquila_dev/data/
+scp HGV.fods ubuntu@123.456.789.012:/var/www/aquila/data/
+scp HGV.fods ubuntu@123.456.789.012:/var/www/aquila_dev/data/
 ```
 
 ## 4. Importskript über die Kommandozeile aufrufen
 
-Die Import-Datei wird unter dem Namen `hgv.fods` im Verzeichnis `/var/www/aquila_dev/data` bzw. `/var/www/aquila/data` erwartet. Das Verzeichis `data` steht nicht unter git-Versionskontrolle. Um die Datei zu importieren, aus einem Uni-Netz oder durch einen VPN-Tunnel per ssh auf dem Server einwählen, in das Verzeichnis für die HGV-Webseite wechseln und das Importskrip starten:
+Die Import-Datei wird unter dem Namen `HGV.fods` im Verzeichnis `/var/www/aquila_dev/data` bzw. `/var/www/aquila/data` erwartet. Das Verzeichis `data` steht nicht unter git-Versionskontrolle. Um die Datei zu importieren, aus einem Uni-Netz oder durch einen VPN-Tunnel per ssh auf dem Server einwählen, in das Verzeichnis für die HGV-Webseite wechseln und das Importskrip starten:
 
 ```bash
 ssh ubuntu@123.456.789.012
@@ -103,16 +103,16 @@ bin/console app:read-fods
 
 ## Zusammenfassung
 
-FODS- und CSV-Dateien (`hgv.fods` und `hgvDelete.csv`) in `data` von **dev** und **prod** speichern (in FODS-Datei Tabelle namens 'hgv'):
+FODS- und CSV-Dateien (`HGV.fods` und `hgvDelete.csv`) in `data` von **dev** und **prod** speichern (in FODS-Datei Tabelle namens 'hgv'):
 
-* `hgv.fods` und `hgvDelete.csv`
+* `HGV.fods` und `hgvDelete.csv`
 * **dev** und **prod**
-* Tabellenname in `hgv.fods` _hgv_
+* Tabellenname in `HGV.fods` _HGV_
 
 ```bash
 (cd ~/projects/xWalk/data)
-scp HGV.fods ubuntu@123.456.789.012:/var/www/aquila_dev/data/hgv.fods
-scp HGV.fods ubuntu@123.456.789.012:/var/www/aquila/data/hgv.fods
+scp HGV.fods ubuntu@123.456.789.012:/var/www/aquila_dev/data/HGV.fods
+scp HGV.fods ubuntu@123.456.789.012:/var/www/aquila/data/HGV.fods
 
 scp hgvDelete.csv ubuntu@123.456.789.012:/var/www/aquila_dev/data/
 scp hgvDelete.csv ubuntu@123.456.789.012:/var/www/aquila/data/
@@ -128,14 +128,14 @@ bin/console app:update-records dry-run
 bin/console app:update-records
 
 sudo cp data/hgvDelete.csv ../aquila/data/
-sudo cp data/hgv.fods ../aquila/data/
+sudo cp data/HGV.fods ../aquila/data/
 
 cd ../aquila
 bin/console app:delete-records
 bin/console app:update-records dry-run
 bin/console app:update-records
 
-sudo cp data/hgv.fods data/hgv_2022-01-18.fods
+sudo cp data/HGV.fods data/hgv_2022-01-18.fods
 
 ```
 
