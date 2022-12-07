@@ -48,6 +48,7 @@ git submodule update --remote
 ```bash
 cd /var/www/aquila
 sudo php bin/console cache:pool:clear cache.global_clearer
+sudo rm -rf  var/cache/prod/*
 ```
 
 (for dev cd into /var/www/aquila_dev)
