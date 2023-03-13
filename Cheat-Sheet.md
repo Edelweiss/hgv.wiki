@@ -62,8 +62,16 @@ php bin/console
 
 # SQL
 
+## pictureLink
+
 Find duplicate images entries
 
 ```sql
 SELECT hgv_id, url, COUNT(*) AS c, GROUP_CONCAT(id) FROM `pictureLink` WHERE 1 GROUP BY hgv_id, url HAVING c > 1 
+```
+
+Add unique contraint to pictureLink::hgv_id and pictureLink::url
+
+```sql
+ALTER TABLE pictureLink ADD UNIQUE unique_hgv_url (hgv_id, url(512))
 ```
