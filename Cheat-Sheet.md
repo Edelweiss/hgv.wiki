@@ -59,3 +59,11 @@ sudo rm -rf  var/cache/prod/*
 cd /var/www/aquila
 php bin/console
 ```
+
+# SQL
+
+Find duplicate images entries
+
+```sql
+SELECT hgv_id, url, COUNT(*) AS c, GROUP_CONCAT(id) FROM `pictureLink` WHERE 1 GROUP BY hgv_id, url HAVING c > 1 
+```
