@@ -76,11 +76,17 @@ Add unique contraint to pictureLink::hgv_id and pictureLink::url
 ALTER TABLE pictureLink ADD UNIQUE unique_hgv_url (hgv_id, url(512))
 ```
 
-Insert new urls into pictureLink, avoiding duplicates and ignoring HGV ids that don’t exist
+**Insert** new urls into pictureLink, avoiding duplicates and ignoring HGV ids that don’t exist
 
 
 ```sql
 INSERT IGNORE INTO pictureLink (hgv_id, institution, url) VALUES
 (14547, 'papyri.uni-leipzig.de', 'https://papyri.uni-leipzig.de/receive/BonnPapyri_schrift_00001450'),
 (14548, 'papyri.uni-leipzig.de', 'https://papyri.uni-leipzig.de/receive/BonnPapyri_schrift_00000050');
+```
+
+**Delete** url clusters from pictureLink
+
+```sql
+DELETE FROM `pictureLink` WHERE url LIKE '%www.altegeschichte.uni-bonn.de%'
 ```
