@@ -78,7 +78,7 @@ ALTER TABLE pictureLink ADD UNIQUE unique_hgv_url (hgv_id, url(512))
 
 **Insert** new urls into pictureLink, avoiding duplicates and ignoring HGV ids that don’t exist
 
-Vorab VLOOKUP-Abgleich mit `hgv`::`tmNr` und `hgv`::`id` aus Aquila-HGV
+Vorab VLOOKUP-Abgleich mit `hgv`::`tmNr` und `hgv`::`id` aus Aquila-HGV, um `a`, `b`, `c` und `X`, `Y`, `Z`.
 
 
 ```sql
