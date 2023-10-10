@@ -78,10 +78,10 @@ ALTER TABLE pictureLink ADD UNIQUE unique_hgv_url (hgv_id, url(512))
 
 **Insert** new urls into pictureLink, avoiding duplicates and ignoring HGV ids that don’t exist
 
-
-```sql
 Vorab VLOOKUP-Abgleich mit `hgv`::`tmNr` und `hgv`::`id` aus Aquila-HGV
 
+
+```sql
 INSERT IGNORE INTO pictureLink (hgv_id, institution, url) VALUES
 ('14547', 'papyri.uni-leipzig.de', 'https://papyri.uni-leipzig.de/receive/BonnPapyri_schrift_00001450'),
 ('14548', 'papyri.uni-leipzig.de', 'https://papyri.uni-leipzig.de/receive/BonnPapyri_schrift_00000050');
